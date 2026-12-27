@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow helps students organize and track their tasks.">
+  <title>TaskFlow | Student Task Manager</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">✓</span> TaskFlow</a>
+    <span class="tagline">Your study life, organized.</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">STUDENT TASK MANAGER</p>
+        <h1>Make room for what matters.</h1>
+        <p class="subheading">Plan your assignments, set priorities and keep track of your progress.</p>
+      </div>
+      <div class="welcome-icon" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat-card"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="completedCount">0</strong></article>
+      <article class="stat-card"><span>Remaining</span><strong id="remainingCount">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">GET STARTED</p><h2>Add a task</h2></div>
+      </div>
+      <form id="taskForm">
+        <label for="title">Task title <span class="required">*</span></label>
+        <input id="title" name="title" maxlength="100" placeholder="e.g. Complete database assignment" required>
+        <div class="form-row">
+          <div class="field-grow">
+            <label for="description">Description <span class="muted">(optional)</span></label>
+            <textarea id="description" name="description" rows="2" placeholder="Add a few details..."></textarea>
+          </div>
+          <div class="priority-field">
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option>Low</option><option selected>Medium</option><option>High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-footer">
+          <p id="formMessage" class="message" role="status"></p>
+          <button class="primary-btn" type="submit">＋ Add task</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="task-section">
+      <div class="section-heading task-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>My tasks</h2></div>
+        <label class="filter-wrap" for="filter">Show
+          <select id="filter">
+            <option value="all">All tasks</option>
+            <option value="remaining">Remaining</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+      </div>
+      <div id="taskList" class="task-list" aria-live="polite">
+        <div class="empty-state"><span>✧</span><h3>Nothing here yet</h3><p>Add your first task to get started.</p></div>
+      </div>
+    </section>
+    <footer>TaskFlow · MCA Summer Training Project · Full Stack Web Development</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
